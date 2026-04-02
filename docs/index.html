@@ -4,84 +4,121 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TypeAround - Bypass paste restrictions on macOS</title>
-<meta name="description" content="TypeAround is a minimal macOS menu bar utility that bypasses paste restrictions by simulating keyboard input.">
+<meta name="description" content="TypeAround is a macOS menu bar utility that bypasses paste restrictions by simulating keyboard input.">
+<meta name="theme-color" content="#0a0a12">
 <style>
-  :root {
-    --bg: #fafafa;
-    --bg-card: #ffffff;
-    --text: #1a1a1a;
-    --text-muted: #555;
-    --border: #e0e0e0;
-    --accent: #0066cc;
-    --accent-hover: #0052a3;
-    --code-bg: #f0f0f0;
-    --feature-bg: #f5f7fa;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #111113;
-      --bg-card: #1c1c1e;
-      --text: #e5e5e7;
-      --text-muted: #98989d;
-      --border: #2c2c2e;
-      --accent: #4da3ff;
-      --accent-hover: #7abbff;
-      --code-bg: #252528;
-      --feature-bg: #1c1c1e;
-    }
-  }
-
   *, *::before, *::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #0a0a12;
+    color: #e5e5ea;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
 
-  a {
-    color: var(--accent);
-    text-decoration: none;
-  }
-
-  a:hover {
-    text-decoration: underline;
-  }
+  a { color: #8b9cf7; text-decoration: none; }
+  a:hover { color: #a8b5ff; }
 
   .container {
-    max-width: 740px;
+    max-width: 1100px;
     margin: 0 auto;
     padding: 0 24px;
   }
 
-  /* Hero */
+  /* ---- Hero ---- */
   .hero {
     text-align: center;
-    padding: 80px 0 48px;
+    padding: 100px 0 80px;
+    position: relative;
+  }
+
+  .hero::before {
+    content: "";
+    position: absolute;
+    top: -120px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(99,102,241,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-icon {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 24px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 40px rgba(99,102,241,0.3);
+    animation: float 4s ease-in-out infinite;
+  }
+
+  .hero-icon svg {
+    width: 48px;
+    height: 48px;
+    fill: #fff;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
   }
 
   .hero h1 {
-    font-size: 3rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
-    margin-bottom: 12px;
+    font-size: 3.5rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+    background: linear-gradient(135deg, #fff 30%, #8b9cf7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
 
   .hero .tagline {
-    font-size: 1.2rem;
-    color: var(--text-muted);
-    max-width: 480px;
-    margin: 0 auto 36px;
+    font-size: 1.25rem;
+    color: #8e8e93;
+    max-width: 520px;
+    margin: 0 auto 16px;
+    line-height: 1.5;
   }
 
-  .hero .actions {
+  .hero .subtitle {
+    font-size: 0.95rem;
+    color: #636366;
+    margin-bottom: 40px;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    background: rgba(99,102,241,0.12);
+    color: #8b9cf7;
+    border: 1px solid rgba(99,102,241,0.2);
+    margin-bottom: 32px;
+  }
+
+  .actions {
     display: flex;
     gap: 16px;
     justify-content: center;
@@ -89,231 +126,442 @@
   }
 
   .btn {
-    display: inline-block;
-    padding: 12px 28px;
-    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 14px 32px;
+    border-radius: 9999px;
     font-size: 1rem;
     font-weight: 600;
-    transition: background 0.15s ease, transform 0.1s ease;
+    transition: all 0.2s ease;
+    border: none;
+    cursor: pointer;
   }
 
   .btn:hover {
     text-decoration: none;
-    transform: translateY(-1px);
+    transform: translateY(-2px);
   }
 
   .btn-primary {
-    background: var(--accent);
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
     color: #fff;
+    box-shadow: 0 4px 24px rgba(99,102,241,0.35);
   }
 
   .btn-primary:hover {
-    background: var(--accent-hover);
+    box-shadow: 0 8px 32px rgba(99,102,241,0.5);
+    color: #fff;
   }
 
   .btn-secondary {
-    background: var(--feature-bg);
-    color: var(--text);
-    border: 1px solid var(--border);
+    background: rgba(255,255,255,0.06);
+    color: #e5e5ea;
+    border: 1px solid rgba(255,255,255,0.1);
   }
 
   .btn-secondary:hover {
-    border-color: var(--accent);
+    background: rgba(255,255,255,0.1);
+    border-color: rgba(255,255,255,0.2);
+    color: #fff;
   }
 
-  /* Section */
-  section {
-    padding: 48px 0;
+  /* ---- Menu mockup ---- */
+  .mockup-section {
+    padding: 0 0 80px;
+    display: flex;
+    justify-content: center;
   }
 
-  section h2 {
-    font-size: 1.5rem;
-    font-weight: 600;
-    margin-bottom: 20px;
-    letter-spacing: -0.01em;
-  }
-
-  section p {
-    color: var(--text-muted);
-    margin-bottom: 16px;
-  }
-
-  /* Features grid */
-  .features {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 8px;
-  }
-
-  .feature {
-    background: var(--feature-bg);
-    border: 1px solid var(--border);
+  .menu-mockup {
+    background: #1c1c1e;
+    border: 1px solid #38383a;
     border-radius: 10px;
-    padding: 24px;
+    width: 340px;
+    padding: 6px 0;
+    box-shadow:
+      0 20px 60px rgba(0,0,0,0.5),
+      0 0 80px rgba(99,102,241,0.08);
+    font-size: 13px;
+    animation: fadeInUp 0.6s ease 0.3s both;
   }
 
-  .feature h3 {
+  .menu-item {
+    padding: 6px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #e5e5ea;
+  }
+
+  .menu-item.disabled {
+    color: #636366;
+  }
+
+  .menu-item.selected {
+    background: #0a84ff;
+    border-radius: 4px;
+    margin: 0 6px;
+    padding: 6px 10px;
+    color: #fff;
+  }
+
+  .menu-sep {
+    height: 1px;
+    background: #38383a;
+    margin: 4px 12px;
+  }
+
+  .menu-shortcut {
+    margin-left: auto;
+    color: #636366;
+    font-size: 12px;
+  }
+
+  .menu-pw {
+    color: #8b9cf7;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---- Features ---- */
+  .features-section {
+    padding: 80px 0;
+  }
+
+  .features-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+
+  .features-section .section-desc {
+    text-align: center;
+    color: #8e8e93;
+    max-width: 480px;
+    margin: 0 auto 48px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .feature-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 16px;
+    padding: 28px 24px;
+    transition: all 0.25s ease;
+  }
+
+  .feature-card:hover {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(99,102,241,0.2);
+    transform: translateY(-2px);
+  }
+
+  .feature-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 20px;
+    background: rgba(99,102,241,0.1);
+  }
+
+  .feature-card h3 {
     font-size: 1rem;
     font-weight: 600;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
+    color: #f5f5f7;
   }
 
-  .feature p {
+  .feature-card p {
     font-size: 0.9rem;
-    color: var(--text-muted);
-    margin: 0;
+    color: #8e8e93;
+    line-height: 1.5;
   }
 
-  /* How it works */
-  .how-it-works code {
-    background: var(--code-bg);
-    padding: 2px 6px;
+  /* ---- How it works ---- */
+  .how-section {
+    padding: 80px 0;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .how-section h2 {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 48px;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .step {
+    text-align: center;
+  }
+
+  .step-number {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 16px;
+  }
+
+  .step h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #f5f5f7;
+  }
+
+  .step p {
+    font-size: 0.9rem;
+    color: #8e8e93;
+    line-height: 1.5;
+  }
+
+  /* ---- CTA ---- */
+  .cta-section {
+    padding: 80px 0;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .cta-section h2 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+
+  .cta-section p {
+    color: #8e8e93;
+    margin-bottom: 32px;
+  }
+
+  .cta-section code {
+    background: rgba(255,255,255,0.06);
+    padding: 3px 8px;
     border-radius: 4px;
     font-size: 0.9em;
+    color: #a8b5ff;
   }
 
-  /* Requirements */
-  .requirements ul {
-    list-style: none;
-    padding: 0;
-  }
-
-  .requirements li {
-    position: relative;
-    padding-left: 20px;
-    color: var(--text-muted);
-    margin-bottom: 8px;
-  }
-
-  .requirements li::before {
-    content: "--";
-    position: absolute;
-    left: 0;
-    color: var(--accent);
-    font-weight: 600;
-  }
-
-  /* Divider */
-  .divider {
-    border: none;
-    border-top: 1px solid var(--border);
-    margin: 0;
-  }
-
-  /* Footer */
-  footer {
-    text-align: center;
-    padding: 40px 0;
-    color: var(--text-muted);
+  .requirements {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    margin-top: 32px;
+    color: #636366;
     font-size: 0.85rem;
   }
 
-  /* Responsive */
-  @media (max-width: 600px) {
-    .hero {
-      padding: 56px 0 36px;
-    }
+  .requirements span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
 
-    .hero h1 {
-      font-size: 2.2rem;
-    }
+  /* ---- Footer ---- */
+  footer {
+    text-align: center;
+    padding: 40px 0;
+    color: #48484a;
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
 
-    .hero .tagline {
-      font-size: 1.05rem;
-    }
+  footer a { color: #636366; }
+  footer a:hover { color: #8e8e93; }
 
-    .features {
-      grid-template-columns: 1fr;
-    }
+  /* ---- Responsive ---- */
+  @media (max-width: 768px) {
+    .hero { padding: 72px 0 56px; }
+    .hero h1 { font-size: 2.5rem; }
+    .features-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr; gap: 24px; }
+    .requirements { flex-direction: column; align-items: center; gap: 12px; }
+    .menu-mockup { width: 300px; }
+  }
 
-    section {
-      padding: 36px 0;
-    }
+  @media (max-width: 480px) {
+    .hero h1 { font-size: 2rem; }
+    .hero .tagline { font-size: 1.05rem; }
+    .btn { padding: 12px 24px; font-size: 0.95rem; }
+  }
+
+  /* Reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    .hero-icon { animation: none; }
+    .menu-mockup { animation: none; }
+    .btn:hover { transform: none; }
+    .feature-card:hover { transform: none; }
   }
 </style>
 </head>
 <body>
 
 <div class="container">
+
+  <!-- Hero -->
   <header class="hero">
+    <div class="hero-icon">
+      <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+    </div>
     <h1>TypeAround</h1>
-    <p class="tagline">Bypass paste restrictions by simulating keyboard input</p>
+    <p class="tagline">Bypass paste restrictions by simulating keyboard input, one keystroke at a time.</p>
+    <p class="subtitle">A free, open-source macOS menu bar utility.</p>
+    <div class="badge">Free &amp; Open Source</div>
     <div class="actions">
-      <a href="https://github.com/ericpullen/TypeAround/releases" class="btn btn-primary">Download</a>
-      <a href="https://github.com/ericpullen/TypeAround" class="btn btn-secondary">View on GitHub</a>
+      <a href="https://github.com/ericpullen/TypeAround/releases" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Download
+      </a>
+      <a href="https://github.com/ericpullen/TypeAround" class="btn btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        View on GitHub
+      </a>
     </div>
   </header>
 
-  <hr class="divider">
+  <!-- Menu mockup -->
+  <div class="mockup-section">
+    <div class="menu-mockup">
+      <div class="menu-item selected">Type "Meeting notes for..." (284 chars)</div>
+      <div class="menu-item">Type "ssh-rsa AAAAB3NzaC..." (742 chars)</div>
+      <div class="menu-item">Type "export AWS_PROFILE=..." (31 chars)</div>
+      <div class="menu-sep"></div>
+      <div class="menu-item menu-pw">PW: admin @ vpn.company.com</div>
+      <div class="menu-item menu-pw">PW: deploy @ staging.internal</div>
+      <div class="menu-sep"></div>
+      <div class="menu-item">Settings... <span class="menu-shortcut">,</span></div>
+      <div class="menu-sep"></div>
+      <div class="menu-item disabled">About TypeAround</div>
+      <div class="menu-item">Quit <span class="menu-shortcut">Q</span></div>
+    </div>
+  </div>
 
-  <section>
-    <h2>Features</h2>
-    <div class="features">
-      <div class="feature">
-        <h3>Clipboard Paste</h3>
-        <p>Type out clipboard contents character by character into any field, even those that block Cmd+V.</p>
-      </div>
-      <div class="feature">
+  <!-- Features -->
+  <section class="features-section">
+    <h2>Everything you need</h2>
+    <p class="section-desc">A focused tool that does one thing well -- gets text into fields that fight back.</p>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#8b9cf7"><path d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2zm0 16H8V7h11v14z"/></svg>
+        </div>
         <h3>Clipboard History</h3>
-        <p>Keeps track of your recent clipboard entries so you can quickly type out a previous copy.</p>
+        <p>Your last 5 clipboard entries, always ready. Each shows a preview and character count. Passwords are automatically excluded.</p>
       </div>
-      <div class="feature">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#8b9cf7"><path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/></svg>
+        </div>
         <h3>Keychain Passwords</h3>
-        <p>Look up credentials from the macOS Keychain by service and account, then type them directly without ever touching the clipboard.</p>
+        <p>Save multiple credentials from your login Keychain. Browse, search, or create new entries. Passwords never touch the clipboard.</p>
       </div>
-      <div class="feature">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#8b9cf7"><path d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61l1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42A8.962 8.962 0 0 0 12 4c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+        </div>
         <h3>Keystroke Delay</h3>
-        <p>Configurable delay and jitter between keystrokes for reliable input on VDI sessions, remote desktops, and slow applications.</p>
+        <p>Configurable base delay and random jitter between keystrokes. Tuned for AWS WorkSpaces, Citrix, RDP, and other remote desktops.</p>
       </div>
-      <div class="feature">
-        <h3>Launch at Login</h3>
-        <p>Optionally start TypeAround when you log in so it is always ready in the menu bar.</p>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#8b9cf7"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+        </div>
+        <h3>Large Paste Warning</h3>
+        <p>Prompts before typing long text so you don't accidentally fire hundreds of keystrokes into the wrong field.</p>
       </div>
-      <div class="feature">
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#8b9cf7"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg>
+        </div>
         <h3>Menu Bar Only</h3>
-        <p>Lives entirely in the menu bar with no Dock icon and no main window. Lightweight and out of the way.</p>
+        <p>No Dock icon, no main window. Lives quietly in the menu bar and stays out of your way until you need it.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="#8b9cf7"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46A7.93 7.93 0 0 0 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74A7.93 7.93 0 0 0 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
+        </div>
+        <h3>Launch at Login</h3>
+        <p>Toggle in Settings to start TypeAround automatically when you log in. Always ready when you need it.</p>
       </div>
     </div>
   </section>
 
-  <hr class="divider">
-
-  <section class="how-it-works">
-    <h2>How It Works</h2>
-    <p>
-      TypeAround reads text from your clipboard or the macOS Keychain and simulates real keyboard input using
-      <code>CGEvent</code> keystroke events. Each character is sent as a keyDown/keyUp pair, iterating through
-      UTF-16 code units to handle the full range of Unicode characters. The target application sees ordinary
-      keystrokes indistinguishable from physical typing, which bypasses paste-blocking JavaScript, restrictive
-      form fields, and virtual desktop input limitations.
-    </p>
-    <p>
-      The app is a single Swift file with no dependencies beyond AppKit and Security. It compiles directly
-      with <code>swiftc</code> and requires no Xcode project.
-    </p>
+  <!-- How it works -->
+  <section class="how-section">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Copy text normally</h3>
+        <p>Copy anything to your clipboard, or configure a Keychain password in Settings.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>Click the menu bar</h3>
+        <p>Select the text you want to type from the menu. Focus the target field.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Keystrokes are simulated</h3>
+        <p>TypeAround sends each character as a real CGEvent keystroke. The app sees human typing.</p>
+      </div>
+    </div>
   </section>
 
-  <hr class="divider">
-
-  <section class="requirements">
-    <h2>Requirements</h2>
-    <ul>
-      <li>macOS 12 (Monterey) or later</li>
-      <li>Accessibility permission granted in System Settings &rarr; Privacy &amp; Security &rarr; Accessibility</li>
-    </ul>
-    <p>
-      TypeAround prompts for Accessibility access on first launch. Without it, the app cannot post
-      keystroke events and all paste actions will be blocked.
-    </p>
+  <!-- CTA -->
+  <section class="cta-section">
+    <h2>Get started</h2>
+    <p>Download the latest release or build from source with a single command.</p>
+    <div class="actions">
+      <a href="https://github.com/ericpullen/TypeAround/releases" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+        Download Latest Release
+      </a>
+    </div>
+    <div class="requirements">
+      <span>macOS 12+</span>
+      <span>Accessibility permission required</span>
+      <span>No dependencies</span>
+    </div>
   </section>
 
-  <hr class="divider">
-
-  <footer>
-    MIT License &mdash; Eric Pullen
-  </footer>
 </div>
+
+<footer>
+  <div class="container">
+    <p>MIT License -- Eric Pullen -- <a href="https://github.com/ericpullen/TypeAround">GitHub</a></p>
+  </div>
+</footer>
 
 </body>
 </html>
