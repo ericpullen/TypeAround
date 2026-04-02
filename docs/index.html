@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TypeAround - Bypass paste restrictions on macOS</title>
+<meta name="description" content="TypeAround is a minimal macOS menu bar utility that bypasses paste restrictions by simulating keyboard input.">
+<style>
+  :root {
+    --bg: #fafafa;
+    --bg-card: #ffffff;
+    --text: #1a1a1a;
+    --text-muted: #555;
+    --border: #e0e0e0;
+    --accent: #0066cc;
+    --accent-hover: #0052a3;
+    --code-bg: #f0f0f0;
+    --feature-bg: #f5f7fa;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111113;
+      --bg-card: #1c1c1e;
+      --text: #e5e5e7;
+      --text-muted: #98989d;
+      --border: #2c2c2e;
+      --accent: #4da3ff;
+      --accent-hover: #7abbff;
+      --code-bg: #252528;
+      --feature-bg: #1c1c1e;
+    }
+  }
+
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+  }
+
+  .container {
+    max-width: 740px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* Hero */
+  .hero {
+    text-align: center;
+    padding: 80px 0 48px;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+
+  .hero .tagline {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin: 0 auto 36px;
+  }
+
+  .hero .actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: background 0.15s ease, transform 0.1s ease;
+  }
+
+  .btn:hover {
+    text-decoration: none;
+    transform: translateY(-1px);
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+
+  .btn-secondary {
+    background: var(--feature-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--accent);
+  }
+
+  /* Section */
+  section {
+    padding: 48px 0;
+  }
+
+  section h2 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: -0.01em;
+  }
+
+  section p {
+    color: var(--text-muted);
+    margin-bottom: 16px;
+  }
+
+  /* Features grid */
+  .features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .feature {
+    background: var(--feature-bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 24px;
+  }
+
+  .feature h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .feature p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin: 0;
+  }
+
+  /* How it works */
+  .how-it-works code {
+    background: var(--code-bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+
+  /* Requirements */
+  .requirements ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .requirements li {
+    position: relative;
+    padding-left: 20px;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+
+  .requirements li::before {
+    content: "--";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 40px 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .hero {
+      padding: 56px 0 36px;
+    }
+
+    .hero h1 {
+      font-size: 2.2rem;
+    }
+
+    .hero .tagline {
+      font-size: 1.05rem;
+    }
+
+    .features {
+      grid-template-columns: 1fr;
+    }
+
+    section {
+      padding: 36px 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header class="hero">
+    <h1>TypeAround</h1>
+    <p class="tagline">Bypass paste restrictions by simulating keyboard input</p>
+    <div class="actions">
+      <a href="https://github.com/ericpullen/TypeAround/releases" class="btn btn-primary">Download</a>
+      <a href="https://github.com/ericpullen/TypeAround" class="btn btn-secondary">View on GitHub</a>
+    </div>
+  </header>
+
+  <hr class="divider">
+
+  <section>
+    <h2>Features</h2>
+    <div class="features">
+      <div class="feature">
+        <h3>Clipboard Paste</h3>
+        <p>Type out clipboard contents character by character into any field, even those that block Cmd+V.</p>
+      </div>
+      <div class="feature">
+        <h3>Clipboard History</h3>
+        <p>Keeps track of your recent clipboard entries so you can quickly type out a previous copy.</p>
+      </div>
+      <div class="feature">
+        <h3>Keychain Passwords</h3>
+        <p>Look up credentials from the macOS Keychain by service and account, then type them directly without ever touching the clipboard.</p>
+      </div>
+      <div class="feature">
+        <h3>Keystroke Delay</h3>
+        <p>Configurable delay and jitter between keystrokes for reliable input on VDI sessions, remote desktops, and slow applications.</p>
+      </div>
+      <div class="feature">
+        <h3>Launch at Login</h3>
+        <p>Optionally start TypeAround when you log in so it is always ready in the menu bar.</p>
+      </div>
+      <div class="feature">
+        <h3>Menu Bar Only</h3>
+        <p>Lives entirely in the menu bar with no Dock icon and no main window. Lightweight and out of the way.</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <section class="how-it-works">
+    <h2>How It Works</h2>
+    <p>
+      TypeAround reads text from your clipboard or the macOS Keychain and simulates real keyboard input using
+      <code>CGEvent</code> keystroke events. Each character is sent as a keyDown/keyUp pair, iterating through
+      UTF-16 code units to handle the full range of Unicode characters. The target application sees ordinary
+      keystrokes indistinguishable from physical typing, which bypasses paste-blocking JavaScript, restrictive
+      form fields, and virtual desktop input limitations.
+    </p>
+    <p>
+      The app is a single Swift file with no dependencies beyond AppKit and Security. It compiles directly
+      with <code>swiftc</code> and requires no Xcode project.
+    </p>
+  </section>
+
+  <hr class="divider">
+
+  <section class="requirements">
+    <h2>Requirements</h2>
+    <ul>
+      <li>macOS 12 (Monterey) or later</li>
+      <li>Accessibility permission granted in System Settings &rarr; Privacy &amp; Security &rarr; Accessibility</li>
+    </ul>
+    <p>
+      TypeAround prompts for Accessibility access on first launch. Without it, the app cannot post
+      keystroke events and all paste actions will be blocked.
+    </p>
+  </section>
+
+  <hr class="divider">
+
+  <footer>
+    MIT License &mdash; Eric Pullen
+  </footer>
+</div>
+
+</body>
+</html>
